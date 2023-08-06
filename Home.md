@@ -19,7 +19,9 @@ Unity | 2021.2
 
 ## Instalação via Package Manager
 
-Para instalar a biblioteca _**pagbank-dotnet**_, você pode usar o Package Manager Console. Abra o Visual Studio ou a linha de comando e execute o seguinte comando:
+Para instalar a biblioteca _**pagbank-dotnet**_, você pode usar o Package Manager Console.
+
+Abra o Visual Studio ou a linha de comando e execute o seguinte comando:
 
 ```bash
 Install-Package pagbank-dotnet
