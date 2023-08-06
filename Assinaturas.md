@@ -1,5 +1,5 @@
-# Criptografia
-## Chave pública
+## Criptografia
+###
 ```c#
 var client = new PagBankClient(new PagBankConfig
 {
@@ -15,7 +15,7 @@ var request = new PagBankRequest<object>
 var response = await client.ExecuteAsync(request);
 ```
 
-## Consultar chave pública
+### Consultar chave pública
 ```c#
 var client = new PagBankClient(new PagBankConfig
 {
@@ -31,4 +31,6 @@ var request = new PagBankRequest<object>
 var response = await client.ExecuteAsync(request);
 ```
 
-# 
+## Preferências de notificação
+### Consultar preferências de notificações
+### Alterar preferências de notificações 
