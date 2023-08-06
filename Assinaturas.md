@@ -151,3 +151,30 @@ var request = new PagBankRequest<object>
 };
 var response = await client.ExecuteAsync(request);
 ```
+
+### Alterar plano
+
+```c#
+var client = new PagBankClient(new PagBankConfig
+{
+    BaseUrl = BaseUrl.SandboxSignature,
+    Token = "your-token"
+});
+
+var body = new
+{
+    amount = new
+    {
+        currency = "BRL",
+        value = 180099
+    }
+};
+
+var request = new PagBankRequest<object>
+{
+    Body = body,
+    Method = Method.Put,
+    Endpoint = "plans/PLAN_33D2837F-6467-432D-92B3-0973C479B498"
+};
+var response = await client.ExecuteAsync(request);
+```
