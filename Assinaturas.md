@@ -120,7 +120,7 @@ var request = new PagBankRequest<object>
 var response = await client.ExecuteAsync(request);
 ```
 
-## Consultar por id
+### Consultar por id
 ```c#
 var client = new PagBankClient(new PagBankConfig
 {
