@@ -1,9 +1,10 @@
+# Criptografia
 ## Chave pública
 ```c#
 var client = new PagBankClient(new PagBankConfig
 {
     BaseUrl = BaseUrl.SandboxSignature,
-    Token = "15539CBCCC294038B18DE6ABE7C1217D"
+    Token = "your-token"
 });
 
 var request = new PagBankRequest<object>
@@ -19,7 +20,7 @@ var response = await client.ExecuteAsync(request);
 var client = new PagBankClient(new PagBankConfig
 {
     BaseUrl = BaseUrl.SandboxSignature,
-    Token = "15539CBCCC294038B18DE6ABE7C1217D"
+    Token = "your-token"
 });
 
 var request = new PagBankRequest<object>
@@ -29,3 +30,5 @@ var request = new PagBankRequest<object>
 };
 var response = await client.ExecuteAsync(request);
 ```
+
+# 
