@@ -194,3 +194,20 @@ var request = new PagBankRequest<object>
 };
 var response = await client.ExecuteAsync(request);
 ```
+
+### Inativar plano
+
+```c#
+var client = new PagBankClient(new PagBankConfig
+{
+    BaseUrl = BaseUrl.SandboxSignature,
+    Token = "your-token"
+});
+
+var request = new PagBankRequest<object>
+{
+    Method = Method.Put,
+    Endpoint = "plans/PLAN_XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX/inactivate"
+};
+var response = await client.ExecuteAsync(request);
+```
