@@ -135,3 +135,19 @@ var request = new PagBankRequest<object>
 };
 var response = await client.ExecuteAsync(request);
 ```
+
+### Listar planos
+```c#
+var client = new PagBankClient(new PagBankConfig
+{
+    BaseUrl = BaseUrl.SandboxSignature,
+    Token = "your-token"
+});
+
+var request = new PagBankRequest<object>
+{
+    Method = Method.Get,
+    Endpoint = "plans?offset=0&limit=100"
+};
+var response = await client.ExecuteAsync(request);
+```
