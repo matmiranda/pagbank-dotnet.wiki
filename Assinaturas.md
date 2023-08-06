@@ -1,5 +1,5 @@
 ## Criptografia
-###
+### Chave pública
 ```c#
 var client = new PagBankClient(new PagBankConfig
 {
