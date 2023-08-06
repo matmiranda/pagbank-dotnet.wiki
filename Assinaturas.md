@@ -78,3 +78,60 @@ var request = new PagBankRequest<object>
 };
 var response = await client.ExecuteAsync(request);
 ```
+
+## Planos
+### Criar plano
+```c#
+var client = new PagBankClient(new PagBankConfig
+{
+    BaseUrl = BaseUrl.SandboxSignature,
+    Token = "your-token"
+});
+
+var body = new
+{
+    amount = new
+    {
+        currency = "BRL",
+        value = 150099
+    },
+    interval = new
+    {
+        unit = "MONTH",
+        length = 1
+    },
+    trial = new
+    {
+        enabled = false,
+        hold_setup_fee = false
+    },
+    payment_method = new[] { "CREDIT_CARD" },
+    name = "meu plano 1",
+    description = "descrição do meu plano",
+    setup_fee = 10
+};
+
+var request = new PagBankRequest<object>
+{
+    Body = body,
+    Method = Method.Post,
+    Endpoint = "plans"
+};
+var response = await client.ExecuteAsync(request);
+```
+
+## Consultar por id
+```c#
+var client = new PagBankClient(new PagBankConfig
+{
+    BaseUrl = BaseUrl.SandboxSignature,
+    Token = "your-token"
+});
+
+var request = new PagBankRequest<object>
+{
+    Method = Method.Get,
+    Endpoint = "plans/PLAN_XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"
+};
+var response = await client.ExecuteAsync(request);
+```
