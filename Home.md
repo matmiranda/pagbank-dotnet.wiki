@@ -4,7 +4,7 @@ Esta página fornece instruções para instalar e começar a usar a biblioteca _
 
 ## Implementação do .NET | Suporte à versão
 
-O [.NET Standard 2.1](https://dotnet.microsoft.com/download) é uma versão do .NET Standard que tem um amplo suporte de APIs e é compatível com várias implementações do .NET. Pode ser direcionado a várias implementações, permitindo que a biblioteca seja usada em diferentes plataformas. Aqui está um resumo das implementações do .NET que suportam o .NET Standard 2.1 e suas respectivas versões:
+O [.NET Standard 2.1](https://learn.microsoft.com/pt-br/dotnet/standard/net-standard?tabs=net-standard-2-1) é uma versão do .NET Standard que tem um amplo suporte de APIs e é compatível com várias implementações do .NET. Pode ser direcionado a várias implementações, permitindo que a biblioteca seja usada em diferentes plataformas. Aqui está um resumo das implementações do .NET que suportam o .NET Standard 2.1 e suas respectivas versões:
 
 Implementação do .NET | Suporte à versão
 -- | --
