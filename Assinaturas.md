@@ -22,49 +22,30 @@ var response = await client.ExecuteAsync();
 ## Preferências de notificação
 ### Consultar preferências de notificações
 ```c#
-var client = new PagBankClient(new PagBankConfig
-{
-    BaseUrl = BaseUrl.SandboxSignature,
-    Token = "your-token"
-});
-
-var request = new PagBankRequest<object>
-{
-    Method = Method.Get,
-    Endpoint = "preferences/notifications"
-};
-var response = await client.ExecuteAsync(request);
+var client = new PagBankClient();
+client.WithBaseUrl(BaseUrl.SandboxSignature);
+client.WithMethod(PagBankMethod.Get);
+client.WithToken("your-token");
+client.WithResource("preferences/notifications");
+var response = await client.ExecuteAsync();
 ```
 ### Alterar preferências de notificações
 ```c#
-var client = new PagBankClient(new PagBankConfig
+var body = new PagBankBody
 {
-    BaseUrl = BaseUrl.SandboxSignature,
-    Token = "your-token"
-});
-
-var body = new
-{
-    email = new
+    Email = new Email
     {
-        merchant = new
-        {
-            enabled = false
-        },
-        customer = new
-        {
-            enabled = false
-        }
+        Merchant = new Merchant { Enabled = true },
+        Customer = new Customer { Enabled = false }
     }
 };
-
-var request = new PagBankRequest<object>
-{
-    Body = body,
-    Method = Method.Put,
-    Endpoint = "preferences/notifications"
-};
-var response = await client.ExecuteAsync(request);
+var client = new PagBankClient();
+client.WithBaseUrl(BaseUrl.SandboxSignature);
+client.WithMethod(PagBankMethod.Put);
+client.WithToken("your-token");
+client.WithJsonBody(body);
+client.WithResource("preferences/notifications");
+var response = await client.ExecuteAsync();
 ```
 
 ## Planos
