@@ -51,42 +51,23 @@ var response = await client.ExecuteAsync();
 ## Planos
 ### Criar plano
 ```c#
-var client = new PagBankClient(new PagBankConfig
+var body = new PagBankBody
 {
-    BaseUrl = BaseUrl.SandboxSignature,
-    Token = "your-token"
-});
-
-var body = new
-{
-    amount = new
-    {
-        currency = "BRL",
-        value = 150099
-    },
-    interval = new
-    {
-        unit = "MONTH",
-        length = 1
-    },
-    trial = new
-    {
-        enabled = false,
-        hold_setup_fee = false
-    },
-    payment_method = new[] { "CREDIT_CARD" },
-    name = "meu plano 1",
-    description = "descrição do meu plano",
-    setup_fee = 10
+    Amount = new Amount { Currency = "BRL", Value = 150099 },
+    Interval = new Interval { Unit = "MONTH", Length = 1 },
+    Trial = new Trial { Enabled = true, HoldSetupFee = false },
+    PaymentMethod = new List<string> { "CREDIT_CARD" },
+    Name = "meu plano 1",
+    Description = "descrição do meu plano",
+    SetupFee = 10
 };
-
-var request = new PagBankRequest<object>
-{
-    Body = body,
-    Method = Method.Post,
-    Endpoint = "plans"
-};
-var response = await client.ExecuteAsync(request);
+var client = new PagBankClient();
+client.WithBaseUrl(BaseUrl.SandboxSignature);
+client.WithMethod(PagBankMethod.Post);
+client.WithToken("your-token");
+client.WithJsonBody(body);
+client.WithResource("plans");
+var response = await client.ExecuteAsync();
 ```
 
 ### Consultar por id
