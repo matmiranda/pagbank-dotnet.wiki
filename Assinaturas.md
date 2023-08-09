@@ -1,34 +1,22 @@
 ## Criptografia
 ### Chave pública
 ```c#
-var client = new PagBankClient(new PagBankConfig
-{
-    BaseUrl = BaseUrl.SandboxSignature,
-    Token = "your-token"
-});
-
-var request = new PagBankRequest<object>
-{
-    Method = Method.Put,
-    Endpoint = "public-keys"
-};
-var response = await client.ExecuteAsync(request);
+var client = new PagBankClient();
+client.WithBaseUrl(BaseUrl.SandboxSignature);
+client.WithMethod(PagBankMethod.Put);
+client.WithToken("your-token");
+client.WithResource("public-keys");
+var response = await client.ExecuteAsync();
 ```
 
 ### Consultar chave pública
 ```c#
-var client = new PagBankClient(new PagBankConfig
-{
-    BaseUrl = BaseUrl.SandboxSignature,
-    Token = "your-token"
-});
-
-var request = new PagBankRequest<object>
-{
-    Method = Method.Get,
-    Endpoint = "public-keys"
-};
-var response = await client.ExecuteAsync(request);
+var client = new PagBankClient();
+client.WithBaseUrl(BaseUrl.SandboxSignature);
+client.WithMethod(PagBankMethod.Get);
+client.WithToken("your-token");
+client.WithResource("public-keys");
+var response = await client.ExecuteAsync();
 ```
 
 ## Preferências de notificação
