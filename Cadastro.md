@@ -11,3 +11,8 @@ client.WithClientSecret("your-client-secret");
 client.WithResource("accounts");
 var response = await client.ExecuteAsync();
 ```
+
+## Consultar conta
+```c#
+
+```
