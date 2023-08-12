@@ -1,48 +1,35 @@
 ## Criar chave pública
  ```c#
-var client = new PagBankClient(new PagBankConfig
+var body = new PagBankBody
 {
-    BaseUrl = BaseUrl.Sandbox,
-    Token = "your-token"
-});
-
-var request = new PagBankRequest<object>
-{
-    Body = new { type = "card" },
-    Method = Method.Post,
-    Endpoint = "public-keys"
+    Type = "card",
 };
-var response = await client.ExecuteAsync(request);
+
+var client = new PagBankClient();
+client.WithBaseUrl(BaseUrl.Sandbox);
+client.WithMethod(PagBankMethod.Post);
+client.WithJsonBody(body);
+client.WithToken("your-token");
+client.WithResource("public-keys");
+var response = await client.ExecuteAsync();
 ```
 
 ## Consultar chave pública
 ```c#
-var client = new PagBankClient(new PagBankConfig
-{
-    BaseUrl = BaseUrl.Sandbox,
-    Token = "your-token"
-});
-
-var request = new PagBankRequest<object>
-{
-    Method = Method.Get,
-    Endpoint = "public-keys/card"
-};
-var response = await client.ExecuteAsync(request);
+var client = new PagBankClient();
+client.WithBaseUrl(BaseUrl.Sandbox);
+client.WithMethod(PagBankMethod.Get);
+client.WithToken("your-token");
+client.WithResource("public-keys/card");
+var response = await client.ExecuteAsync();
 ```
 
 ## Alterar chave pública
 ```c#
-var client = new PagBankClient(new PagBankConfig
-{
-    BaseUrl = BaseUrl.Sandbox,
-    Token = "your-token"
-});
-
-var request = new PagBankRequest<object>
-{
-    Method = Method.Put,
-    Endpoint = "public-keys/card"
-};
-var response = await client.ExecuteAsync(request);
+var client = new PagBankClient();
+client.WithBaseUrl(BaseUrl.Sandbox);
+client.WithMethod(PagBankMethod.Put);
+client.WithToken("your-token");
+client.WithResource("public-keys/card");
+var response = await client.ExecuteAsync();
 ```
