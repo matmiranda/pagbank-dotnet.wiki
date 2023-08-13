@@ -81,3 +81,20 @@ client.WithToken(base64Credentials);
 client.WithResource("oauth2/token");
 var response = await client.ExecuteAsync();
 ```
+
+## Renovar access token
+```c#
+var body = new PagBankBody();
+body.GrantType = "refresh_token";
+body.RefreshToken = "your-refresh-token";
+
+var client = new PagBankClient();
+client.WithBaseUrl(BaseUrl.SandboxSecure);
+client.WithMethod(PagBankMethod.Post);
+client.WithJsonBody(body);
+client.AddOrUpdateHeader("X_CLIENT_ID", "your-client-id");
+client.AddOrUpdateHeader("X_CLIENT_SECRET", "your-client-secret");
+client.WithToken("your-token");
+client.WithResource("refresh");
+var response = await client.ExecuteAsync();
+```
