@@ -42,3 +42,8 @@ client.WithToken("your-token");
 client.WithResource("oauth2/authorize/sms");
 var response = await client.ExecuteAsync();
 ```
+
+## Obter access token
+```c#
+
+```
