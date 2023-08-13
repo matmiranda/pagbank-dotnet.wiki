@@ -98,3 +98,19 @@ client.WithToken("your-token");
 client.WithResource("refresh");
 var response = await client.ExecuteAsync();
 ```
+
+## Revogar access token
+```c#
+var body = new PagBankBody();
+body.Token = "your-token";
+
+var client = new PagBankClient();
+client.WithBaseUrl(BaseUrl.SandboxSecure);
+client.WithMethod(PagBankMethod.Post);
+client.WithJsonBody(body);
+client.AddOrUpdateHeader("X_CLIENT_ID", "your-client-id");
+client.AddOrUpdateHeader("X_CLIENT_SECRET", "your-client-secret");
+client.WithToken("your-token");
+client.WithResource("revoke");
+var response = await client.ExecuteAsync();
+```
