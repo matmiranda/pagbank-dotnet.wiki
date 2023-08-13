@@ -26,3 +26,19 @@ client.WithToken("your-token");
 client.WithResource("oauth2/application/your-client-id");
 var response = await client.ExecuteAsync();
 ```
+
+## Solicitar autorização via SMS
+```c#
+var body = new PagBankBody();
+body.Email = "teste@email.com";
+
+var client = new PagBankClient();
+client.WithBaseUrl(BaseUrl.Sandbox);
+client.WithMethod(PagBankMethod.Post);
+client.WithJsonBody(body);
+client.AddOrUpdateHeader("X_CLIENT_ID", "your-client-id");
+client.AddOrUpdateHeader("X_CLIENT_SECRET", "your-client-secret");
+client.WithToken("your-token");
+client.WithResource("oauth2/authorize/sms");
+var response = await client.ExecuteAsync();
+```
