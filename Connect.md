@@ -58,3 +58,26 @@ client.WithToken("your-token");
 client.WithResource("oauth2/token");
 var response = await client.ExecuteAsync();
 ```
+
+## Obter access token para transferência
+```c#
+var clientId = "your-client-id";
+var clientSecret = "your-client-secret";
+var combinedCredentials = $"{clientId}:{clientSecret}";
+var base64Credentials = Convert.ToBase64String(Encoding.UTF8.GetBytes(combinedCredentials));
+var body = new PagBankBody();
+body.GrantType = "client_credentials";
+body.Scope = "transfer.create transfer.read";
+
+var client = new PagBankClient();
+client.WithBaseUrl(BaseUrl.SandboxSecure);
+client.WithMethod(PagBankMethod.Post);
+client.WithJsonBody(body);
+client.AddOrUpdateHeader("Password", "your-pass");
+client.AddOrUpdateHeader("Username", "your-username");
+client.AddOrUpdateHeader("cert", "data:text/plain;name=cert.pem.txt;base64=");
+client.AddOrUpdateHeader("key", "data:text/plain;name=cert.pem.txt;base64=");
+client.WithToken(base64Credentials);
+client.WithResource("oauth2/token");
+var response = await client.ExecuteAsync();
+```
