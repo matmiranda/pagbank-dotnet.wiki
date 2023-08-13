@@ -45,5 +45,16 @@ var response = await client.ExecuteAsync();
 
 ## Obter access token
 ```c#
+var body = new PagBankBody();
+body.GrantType = "authorization_code";
+body.Code = "your-token";
+body.Email = "email@email.com";
 
+var client = new PagBankClient();
+client.WithBaseUrl(BaseUrl.Sandbox);
+client.WithMethod(PagBankMethod.Post);
+client.WithJsonBody(body);
+client.WithToken("your-token");
+client.WithResource("oauth2/token");
+var response = await client.ExecuteAsync();
 ```
