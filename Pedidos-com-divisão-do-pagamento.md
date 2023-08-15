@@ -85,3 +85,13 @@ client.WithToken("your-token");
 client.WithResource("splits/your-split-id");
 var response = await client.ExecuteAsync();
 ```
+
+## Cancelar um pedido com divisão do pagamento
+```c#
+var client = new PagBankClient();
+client.WithBaseUrl(BaseUrl.Sandbox);
+client.WithMethod(PagBankMethod.Post);
+client.WithToken("your-token");
+client.WithResource("charges/CHAR_XXXXXXXXX/cancel");
+var response = await client.ExecuteAsync();
+```
