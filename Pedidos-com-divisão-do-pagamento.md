@@ -75,3 +75,13 @@ client.WithToken("your-token");
 client.WithResource("orders/ORDE_XXXXXXXXXXXX");
 var response = await client.ExecuteAsync();
 ```
+
+## Consultar dados da divisão do pagamento
+```c#
+var client = new PagBankClient();
+client.WithBaseUrl(BaseUrl.Sandbox);
+client.WithMethod(PagBankMethod.Get);
+client.WithToken("your-token");
+client.WithResource("splits/your-split-id");
+var response = await client.ExecuteAsync();
+```
