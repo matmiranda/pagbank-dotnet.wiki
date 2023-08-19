@@ -52,88 +52,6 @@ body.NotificationUrls = new List<string>
 {
     "https://meusite.com/notificacoes"
 };
-body.Charges = new List<Charge>
-{
-    new Charge
-    {
-        Amount = new Amount
-        {
-            Value = 123,
-            Currency = "123"
-        },
-        PaymentMethod = new PaymentMethod
-        {
-            Card = new Card
-            {
-                Holder = new Holder
-                {
-                    Name = "123"
-                },
-                TokenData = new TokenData
-                {
-                    RequestorId = "123",
-                    Wallet = "APPLE_PAY",
-                    Cryptogram = "123",
-                    EcommerceDomain = "123",
-                    AssuranceLevel = 123
-                }
-                ,Id = "123",
-                Encrypted = "123",
-                Number = "",
-                NetworkToken = "123",
-                ExpMonth = 1,
-                ExpYear = 1,
-                SecuritCode = "123",
-                Store = true
-            },
-            AuthenticationMethod = new AuthenticationMethod
-            {
-                Type = "THREEDS",
-                Cavv = "123",
-                Eci = "123",
-                Xid = "123",
-                Version = "123",
-                DstransId = "123",
-                Id = "123"
-            },
-            Boleto = new Boleto
-            {
-                InstructionLines = new InstructionLines
-                {
-                    Line1 = "",
-                    Line2 = ""
-                },
-                Holder = new Holder
-                {
-                    Address = new Address
-                    {
-                        Street = "123",
-                        Number = "123",
-                        Complement = "123",
-                        Locality = "123",
-                        City = "123",
-                        RegionCode = "123",
-                        Country = "123",
-                        PostalCode = "123"
-                    },
-                    Name = "123",
-                    TaxId = "123",
-                    Email = "123"
-                },
-                DueDate = "123"
-            },
-            Type = "DEBIT_CARD",
-            Installments = 123,
-            Capture = true,
-            SoftDescriptor = "123"
-        },
-        ReferenceId = "ex-00001",
-        Description = "123",
-        NotificationUrls = "123"
-    }
-};
-
-//parei aqui
 
 var client = new PagBankClient();
 client.WithBaseUrl(BaseUrl.Sandbox);
@@ -141,5 +59,15 @@ client.WithMethod(PagBankMethod.Post);
 client.WithJsonBody(body);
 client.WithToken("your-token");
 client.WithResource("orders");
+var response = await client.ExecuteAsync();
+```
+
+## Consultar pedido
+```C#
+var client = new PagBankClient();
+client.WithBaseUrl(BaseUrl.Sandbox);
+client.WithMethod(PagBankMethod.Get);
+client.WithToken("your-token");
+client.WithResource("orders/ORDE_XXXXXXXXXXX");
 var response = await client.ExecuteAsync();
 ```
