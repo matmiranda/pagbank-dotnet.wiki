@@ -57,7 +57,7 @@ var response = await client.ExecuteAsync();
 ```
 
 ## Consultar pedido através de parâmetros
-```#
+```c#
 var client = new PagBankClient();
 client.WithBaseUrl(BaseUrl.Sandbox);
 client.WithMethod(PagBankMethod.Get);
