@@ -2,6 +2,9 @@
 
 ```c#
 var body = new PagBankBody();
+var phone = new Phone();
+var item = new Item();
+var qrCode = new QrCodes();
 body.Customer = new Customer();
 body.Shipping = new Shipping();
 body.Shipping.Address = new Address();
@@ -17,41 +20,22 @@ body.Shipping.Address.RegionCode = "SP";
 body.Shipping.Address.Country = "BRA";
 body.Shipping.Address.PostalCode = "01452002";
 body.ReferenceId = "ex-00001";
-body.Customer.Phones = new List<Phone>
-
-{
-    new Phone
-    {
-        Area = 11,
-        Country = 55,
-        Number = 999999999,
-        Type = "MOBILE"
-    }
-};
-body.Items = new List<Item>
-{
-    new Item
-    {
-        Name = "nome do item",
-        Quantity = 1,
-        UnitAmount = 500
-    }
-};
-body.QrCodes = new List<QrCodes>
-{
-    new QrCodes
-    {
-        Amount = new Amount
-        {
-            Value = 500
-        },
-        ExpirationDate = new DateTimeOffset(DateTime.Now)
-    }
-};
-body.NotificationUrls = new List<string>
-{
-    "https://meusite.com/notificacoes"
-};
+body.Customer.Phones = new List<Phone>();
+phone.Area = 11;
+phone.Country = 55;
+phone.Number = 999999999;
+phone.Type = "MOBILE";
+body.Customer.Phones.Add(phone);
+body.Items = new List<Item>();
+item.Name = "nome do item";
+item.Quantity = 1;
+item.UnitAmount = 50;
+body.Items.Add(item);
+body.QrCodes = new List<QrCodes>();
+qrCode.Amount = new Amount { Value = 500 };
+qrCode.ExpirationDate = new DateTimeOffset(DateTime.Now);
+body.QrCodes.Add(qrCode);
+body.NotificationUrls = new List<string> { "https://meusite.com/notificacoes" };
 
 var client = new PagBankClient();
 client.WithBaseUrl(BaseUrl.Sandbox);
