@@ -55,3 +55,13 @@ client.WithToken("your-token");
 client.WithResource("orders/ORDE_XXXXXXXXXXX");
 var response = await client.ExecuteAsync();
 ```
+
+## Consultar pedido através de parâmetros
+```#
+var client = new PagBankClient();
+client.WithBaseUrl(BaseUrl.Sandbox);
+client.WithMethod(PagBankMethod.Get);
+client.WithToken("your-token");
+client.WithResource("orders?charge_id=CHAR_XXXXXXXXXXXXX");
+var response = await client.ExecuteAsync();
+```
