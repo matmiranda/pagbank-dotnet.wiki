@@ -65,3 +65,8 @@ client.WithToken("your-token");
 client.WithResource("orders?charge_id=CHAR_XXXXXXXXXXXXX");
 var response = await client.ExecuteAsync();
 ```
+
+## Pagar pedido
+```c#
+trabalhando...
+```
