@@ -66,7 +66,7 @@ client.WithResource("orders?charge_id=CHAR_XXXXXXXXXXXXX");
 var response = await client.ExecuteAsync();
 ```
 
-## Pagar pedido
+## Pagar pedido - Boleto
 ```c#
 var body = new PagBankBody();
 var charge = new Charge();
