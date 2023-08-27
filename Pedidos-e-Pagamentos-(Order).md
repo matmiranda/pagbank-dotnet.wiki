@@ -129,3 +129,13 @@ client.WithToken("your-token");
 client.WithResource("orders/ORDE_XXXXXXXXXXXX/pay");
 var response = await client.ExecuteAsync();
 ```
+
+## Consultar Pagamento
+```c#
+var client = new PagBankClient();
+client.WithBaseUrl(BaseUrl.Sandbox);
+client.WithMethod(PagBankMethod.Get);
+client.WithToken("your-token");
+client.WithResource("charges/CHAR_XXXXXXXXXXXXX");
+var response = await client.ExecuteAsync();
+```
